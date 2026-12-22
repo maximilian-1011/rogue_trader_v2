@@ -20,6 +20,7 @@ pub struct Character {
     corruption: i32,
     talents: Vec<Talent>,
     skills: Vec<Skill>,
+    equipment: Vec<Equipment>,
 }
 
 impl Character {
@@ -46,6 +47,7 @@ impl Character {
             xp_spent: -400,
             talents: get_talents(),
             skills: get_skills(),
+            equipment: get_equipment(),
         }
     }
 
@@ -81,6 +83,10 @@ impl Character {
 
     pub fn add_talent(&mut self, talent: Talent) {
         self.talents.push(talent);
+    }
+
+    pub fn add_equipment(&mut self, item: Equipment) {
+        self.equipment.push(item);
     }
 
     pub fn spend_fatepoint(&mut self) {
@@ -132,8 +138,11 @@ impl Character {
         println!("Skills +20");
         self.display_skills_by_training(Proficiency::Trained20);
         println!();
-        println!("Talents");
+        println!("Talents:");
         self.display_talents();
+        println!();
+        println!("Equipment:");
+        self.display_equipment();
     }
 
     fn display_basic_skills(&self) {
@@ -181,6 +190,24 @@ impl Character {
             .clone()
             .into_iter()
             .map(|x| println!("{}", x.name));
+    }
+
+    fn display_equipment(&self) {
+        let _ = self.equipment.clone().into_iter().map(|x| match x {
+            Equipment::Weapon {
+                name,
+                range: _,
+                damage: _,
+            } => println!("{}", name),
+            Equipment::Armor {
+                name,
+                head: _,
+                torso: _,
+                arms: _,
+                legs: _,
+            } => println!("{}", name),
+            Equipment::Gear { name } => println!("{}", name),
+        });
     }
 
     pub fn display_talent_description(&self, name: &str) {
@@ -326,6 +353,33 @@ impl Skill {
 }
 
 #[derive(Clone)]
+pub enum Equipment {
+    Weapon {
+        name: String,
+        range: i32,
+        damage: Damage,
+    },
+    Armor {
+        name: String,
+        head: i32,
+        torso: i32,
+        arms: i32,
+        legs: i32,
+    },
+    Gear {
+        name: String,
+    },
+}
+
+#[derive(Clone)]
+pub enum Damage {
+    Rending,
+    Energy,
+    Impact,
+    Explosiv,
+}
+
+#[derive(Clone)]
 pub enum Score {
     Wounds,
     FatepointMax,
@@ -362,6 +416,10 @@ fn get_talents() -> Vec<Talent> {
 }
 
 fn get_skills() -> Vec<Skill> {
+    Vec::new()
+}
+
+fn get_equipment() -> Vec<Equipment> {
     Vec::new()
 }
 
